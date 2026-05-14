@@ -30,6 +30,10 @@ const [spotifyPassword, setSpotifyPassword] = useState('')
 const [showSpotifyPassword, setShowSpotifyPassword] = useState(false)
 const [spotifyUnlocked, setSpotifyUnlocked] = useState(false)
 const [spotifyPlaylistOpen, setSpotifyPlaylistOpen] = useState(false)
+const [showFinalPasswordPopup, setShowFinalPasswordPopup] = useState(false)
+const [finalPassword, setFinalPassword] = useState('')
+const [showAllPasswordsPopup, setShowAllPasswordsPopup] = useState(false)
+const [allPasswords, setAllPasswords] = useState('')
 
   // --- ESTADOS DE PROGRESSO ---
   const [stars, setStars] = useState(0)
@@ -141,7 +145,6 @@ useEffect(() => {
 <div className="absolute top-0 left-0 right-0 h-12 z-[900] px-7 pt-3 flex items-center justify-between text-white pointer-events-none">
   <div className="flex items-center gap-1">
     <span className="text-[18px] font-semibold tracking-tight">14:19</span>
-    <span className="text-[15px]">↗</span>
   </div>
 
   <div className="absolute left-1/2 top-3 -translate-x-1/2 w-[110px] h-[34px] bg-black/90 backdrop-blur-2xl rounded-full border border-white/5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]">
@@ -376,7 +379,12 @@ audioRef.current?.play()
               {/* Dock Inferior Fixo */}
               <div className="absolute bottom-6 left-4 right-4 h-20 bg-white/10 backdrop-blur-2xl backdrop-blur-2xl rounded-[2.5rem] flex items-center justify-around px-2 border border-white/10 shadow-xl z-20">
                 <div className="w-14 h-14 rounded-[1.1rem] bg-[#22c55e] flex items-center justify-center shadow-lg"><img src="/icons/phone.png" className="w-9 h-9" alt="" /></div>
-                <div className="w-14 h-14 rounded-[1.1rem] bg-white flex items-center justify-center shadow-lg"><img src="/icons/safari.png" className="w-10 h-10" alt="" /></div>
+                <button
+  onClick={() => setSelectedApp('Safari')}
+  className="w-14 h-14 rounded-[1.1rem] bg-white flex items-center justify-center shadow-lg active:scale-90 transition-all duration-150"
+>
+  <img src="/icons/safari.png" className="w-10 h-10" alt="" />
+</button>
                 <div className="w-14 h-14 rounded-[1.1rem] bg-[#3b82f6] flex items-center justify-center shadow-lg"><img src="/icons/mail.png" className="w-9 h-9" alt="" /></div>
                 <div className="w-14 h-14 rounded-[1.1rem] bg-[#fa2d3f] flex items-center justify-center shadow-lg"><img src="/icons/music.png" className="w-9 h-9" alt="" /></div>
               </div>
@@ -875,7 +883,205 @@ audioRef.current?.play()
         </button>
       </div>
     </div>
+    </div>
+    ) : selectedApp === 'Safari' ? (
+  <div className="h-full bg-[#07090b] text-white relative overflow-hidden px-5 pt-16 pb-24">
+
+    {/* Fechar */}
+    <button
+      onClick={() => setSelectedApp(null)}
+      className="absolute top-14 right-5 z-30 w-9 h-9 rounded-full bg-white/10 backdrop-blur-xl border border-white/10 text-white text-2xl flex items-center justify-center active:scale-90 transition"
+    >
+      ✕
+    </button>
+
+    {/* Fundo glow */}
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_10%,rgba(255,255,255,0.10),transparent_35%),radial-gradient(circle_at_50%_45%,rgba(246,229,141,0.04),transparent_45%)] pointer-events-none" />
+
+    <div className="relative z-10">
+      <div className="flex justify-between items-center mb-5">
+        <h1 className="text-[1.7rem] font-bold tracking-tight">Buscas Recentes</h1>
+        <span className="text-white/35 text-[15px] font-medium">Limpar Tudo</span>
+      </div>
+
+      <div className="space-y-3">
+        {[
+          'Michael movie',
+          'Jaafar Jackson',
+          '████████████████',
+          'RE 4 PS5',
+          'RE Requiem preço',
+          'Yoongi do BTS',
+          'Alianças de estrela',
+          'Família de coelhos mini',
+          'Djavan',
+          'Deliver de comida japonesa',
+          'Médico do sono',
+          'Life is strange',
+          'Until Dawn avaliações',
+        ].map((search, index) => {
+          const special = search === '████████████████'
+
+          return (
+            <button
+              key={index}
+              onClick={() => {
+                if (special) {
+                  setShowFinalPasswordPopup(true)
+                }
+              }}
+              className={`relative w-full h-[50px] rounded-[18px] flex items-center gap-4 px-4 text-left active:scale-[0.98] transition-all duration-150 ${
+                special
+                  ? 'bg-[#1a1406]/80 border border-[#f6e58d] shadow-[0_0_28px_rgba(246,229,141,0.25)]'
+                  : 'bg-white/[0.06] border border-white/[0.03]'
+              }`}
+            >
+              
+
+              <span className="text-[20px] opacity-80">⌕</span>
+
+              <span className={`flex-1 text-[15px] ${
+  special
+  ? 'blur-[2px] text-[#f6e58d]/90 drop-shadow-[0_0_10px_rgba(246,229,141,0.45)]'
+  : ''
+}`}>
+                {search}
+              </span>
+
+              <span className="text-white/35 text-[16px]">↙</span>
+            </button>
+          )
+        })}
+      </div>
+    </div>
+{showFinalPasswordPopup && (
+  <div className="absolute inset-0 z-[500] bg-black/50 backdrop-blur-2xl flex items-center justify-center px-8">
+    <div className="w-full bg-zinc-950 border border-white/10 rounded-[2rem] p-6 text-center shadow-2xl animate-[popupCard_0.55s_cubic-bezier(0.22,1,0.36,1)]">
+      <div className="text-4xl mb-3 text-[#f6e58d]">✦</div>
+
+      <h2 className="text-white text-xl font-bold">
+        Última estrela
+      </h2>
+
+      <div className="mt-2 space-y-2">
+
+  <p className="text-white/45 text-sm">
+    Digite a senha para resgatar a última estrela.
+  </p>
+
+  <p className="text-[#f6e58d]/80 text-[12px] italic">
+    Dica: O que é leet speak?
+  </p>
+
+</div>
+
+      <input
+        value={finalPassword}
+        onChange={(e) => setFinalPassword(e.target.value)}
+        placeholder="Digite a senha"
+        className="mt-5 w-full rounded-2xl bg-white/10 border border-white/10 px-4 py-3 text-white text-center outline-none uppercase"
+      />
+<button
+  onClick={() => {
+    setShowFinalPasswordPopup(false)
+    setFinalPassword('')
+  }}
+  className="mt-4 w-full rounded-2xl bg-white/10 border border-white/10 py-3 text-white font-semibold active:scale-95 transition"
+>
+  Voltar
+</button>
+      <button
+        onClick={() => {
+          if (finalPassword.toLowerCase().trim() === 'iaos') {
+            setStars(5)
+            setShowFinalPasswordPopup(false)
+            setFinalPassword('')
+            setShowAllPasswordsPopup(true)
+          }
+        }}
+        className="mt-3 w-full rounded-2xl bg-[#f6e58d] py-3 text-black font-bold active:scale-95 transition"
+      >
+        Desbloquear
+      </button>
+    </div>
   </div>
+)}
+
+{showAllPasswordsPopup && (
+  <div className="absolute inset-0 z-[600] bg-black/50 backdrop-blur-2xl flex items-center justify-center px-8">
+    <div className="w-full bg-zinc-950 border border-white/10 rounded-[2rem] p-6 text-center shadow-2xl animate-[popupCard_0.55s_cubic-bezier(0.22,1,0.36,1)]">
+      <div className="text-4xl mb-3">👀</div>
+
+      <h2 className="text-white text-xl font-bold">
+        Opa...
+      </h2>
+
+      <p className="text-white/45 text-sm mt-2">
+        E se você estiver me enganando? Ainda não, bobinho. Digite todas as senhas que você encontrou, separadas por vírgula.
+      </p>
+
+      <input
+        value={allPasswords}
+        onChange={(e) => setAllPasswords(e.target.value)}
+        placeholder="Ex: senha1, senha2, senha3"
+        className="mt-5 w-full rounded-2xl bg-white/10 border border-white/10 px-4 py-3 text-white text-center outline-none"
+      />
+
+    
+        <div className="mt-4 flex flex-col gap-3">
+
+  <button
+    onClick={() => {
+      setShowAllPasswordsPopup(false)
+      setAllPasswords('')
+    }}
+    className="w-full rounded-2xl bg-white/10 border border-white/10 py-3 text-white font-semibold active:scale-95 transition"
+  >
+    Voltar
+  </button>
+
+  <button
+    onClick={() => {
+      const typed = allPasswords
+        .toLowerCase()
+        .split(',')
+        .map((p) => p.trim())
+
+      const correct = ['0405', 'estrela', 'sant', 'iaos']
+
+      const allCorrect = correct.every((pass) =>
+        typed.includes(pass)
+      )
+
+      if (allCorrect) {
+        window.open('https://santkielbachneri.carrd.co', '_blank')
+      }
+    }}
+    className="w-full rounded-2xl bg-white text-black py-3 font-bold active:scale-95 transition"
+  >
+    Finalizar
+  </button>
+
+</div>
+    </div>
+  </div>
+)}
+    {/* Barra de busca inferior */}
+    <div className="absolute bottom-8 left-5 right-5 z-20 flex items-center gap-3">
+      <div className="flex-1 h-14 rounded-full bg-white/10 backdrop-blur-2xl border border-white/15 flex items-center px-5">
+        <span className="text-white/40 text-[15px] flex-1">Buscar ou digitar site</span>
+        <span className="text-[18px] text-white/80">♬</span>
+      </div>
+
+      <button
+        onClick={() => setSelectedApp(null)}
+        className="w-16 h-14 rounded-full bg-white/10 backdrop-blur-2xl border border-white/10 text-white text-3xl flex items-center justify-center active:scale-90 transition"
+      >
+        ×
+      </button>
+    </div>
+  </div>
+  
 ) : selectedApp === 'Spotify' ? (
   <div className="h-full bg-[#0b0b0b] text-white flex flex-col overflow-hidden relative px-5 pt-14">
 
@@ -902,6 +1108,7 @@ audioRef.current?.play()
   ＋
 </button>
       </div>
+      
     </div>
 
     {/* Filtros */}
@@ -1716,16 +1923,28 @@ audioRef.current?.play()
   </div>
 )}
 </>
-        ) : selectedApp === 'Notas' ? (
-          <div className="p-6 text-black">Notas em desenvolvimento</div>
         ) : (
-          <div className="p-6">
-            <p className="text-zinc-400 text-center mt-20 italic">
-              App {selectedApp} em manutenção...
-        </p>
+  <div className="h-full bg-black relative p-6 text-white">
+
+    {/* Botão fechar */}
+    <div className="absolute top-14 right-6 z-20">
+      <button
+        onClick={() => setSelectedApp(null)}
+        className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-xl border border-white/10 text-white text-2xl flex items-center justify-center active:scale-90 transition"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div className="mt-24">
+      <p className="text-zinc-400 text-center mt-20 italic">
+        App {selectedApp} em manutenção...
+      </p>
+    </div>
+
+  </div>
+)}
       </div>
-    )}
-       </div>
     </div>
   </div>
 )}
@@ -1816,7 +2035,7 @@ audioRef.current?.play()
       </p>
 
       <p className="text-3xl font-black text-black">
-        {stars}/5
+        {stars}/4
       </p>
 
       <button 
